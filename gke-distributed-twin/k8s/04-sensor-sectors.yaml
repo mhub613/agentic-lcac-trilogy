@@ -1,0 +1,239 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sensors-northwest
+  namespace: sector-nw
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: sensor-node
+      sector: nw
+  template:
+    metadata:
+      labels:
+        app: sensor-node
+        sector: nw
+    spec:
+      containers:
+        - name: sensor
+          image: us-central1-docker.pkg.dev/muhu-lcac-gke-test-01/lcac-wsn/sensor-node:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8100
+              name: sensor-api
+          env:
+            - name: NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: NODE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: BROKER_URL
+              value: "http://spatial-rf-broker.wsn-core.svc.cluster.local:9050"
+            - name: SINK_URL
+              value: "http://root-sink.wsn-core.svc.cluster.local:9000"
+            - name: RADIUS_METERS
+              value: "35.0"
+            - name: INITIAL_ENERGY_JOULES
+              value: "10.0"
+            - name: SINK_X
+              value: "50.0"
+            - name: SINK_Y
+              value: "50.0"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8100
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sensors-northeast
+  namespace: sector-ne
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: sensor-node
+      sector: ne
+  template:
+    metadata:
+      labels:
+        app: sensor-node
+        sector: ne
+    spec:
+      containers:
+        - name: sensor
+          image: us-central1-docker.pkg.dev/muhu-lcac-gke-test-01/lcac-wsn/sensor-node:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8100
+              name: sensor-api
+          env:
+            - name: NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: NODE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: BROKER_URL
+              value: "http://spatial-rf-broker.wsn-core.svc.cluster.local:9050"
+            - name: SINK_URL
+              value: "http://root-sink.wsn-core.svc.cluster.local:9000"
+            - name: RADIUS_METERS
+              value: "35.0"
+            - name: INITIAL_ENERGY_JOULES
+              value: "10.0"
+            - name: SINK_X
+              value: "50.0"
+            - name: SINK_Y
+              value: "50.0"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8100
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sensors-southwest
+  namespace: sector-sw
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: sensor-node
+      sector: sw
+  template:
+    metadata:
+      labels:
+        app: sensor-node
+        sector: sw
+    spec:
+      containers:
+        - name: sensor
+          image: us-central1-docker.pkg.dev/muhu-lcac-gke-test-01/lcac-wsn/sensor-node:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8100
+              name: sensor-api
+          env:
+            - name: NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: NODE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: BROKER_URL
+              value: "http://spatial-rf-broker.wsn-core.svc.cluster.local:9050"
+            - name: SINK_URL
+              value: "http://root-sink.wsn-core.svc.cluster.local:9000"
+            - name: RADIUS_METERS
+              value: "35.0"
+            - name: INITIAL_ENERGY_JOULES
+              value: "10.0"
+            - name: SINK_X
+              value: "50.0"
+            - name: SINK_Y
+              value: "50.0"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8100
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sensors-southeast
+  namespace: sector-se
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: sensor-node
+      sector: se
+  template:
+    metadata:
+      labels:
+        app: sensor-node
+        sector: se
+    spec:
+      containers:
+        - name: sensor
+          image: us-central1-docker.pkg.dev/muhu-lcac-gke-test-01/lcac-wsn/sensor-node:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8100
+              name: sensor-api
+          env:
+            - name: NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: NODE_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: BROKER_URL
+              value: "http://spatial-rf-broker.wsn-core.svc.cluster.local:9050"
+            - name: SINK_URL
+              value: "http://root-sink.wsn-core.svc.cluster.local:9000"
+            - name: RADIUS_METERS
+              value: "35.0"
+            - name: INITIAL_ENERGY_JOULES
+              value: "10.0"
+            - name: SINK_X
+              value: "50.0"
+            - name: SINK_Y
+              value: "50.0"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8100
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi

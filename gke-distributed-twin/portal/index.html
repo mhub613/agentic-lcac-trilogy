@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GKE Distributed Twin | LCAC Cyber-Physical Observation Cockpit</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Top Header -->
+    <header class="top-nav">
+      <div class="brand">
+        <span class="gke-badge">GKE TWIN</span>
+        <h1>LCAC Cyber-Physical Observation Cockpit</h1>
+      </div>
+      <div class="system-status">
+        <span class="status-indicator live"></span>
+        <span class="status-text" id="connection-status">CLUSTER CONNECTED</span>
+        <span class="epoch-badge" id="epoch-counter">EPOCH 0</span>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Left: 2D Spatial Topology View -->
+      <section class="viewport-panel">
+        <div class="panel-header">
+          <h2>Spatial Cluster Topology (Namespaces & Pods)</h2>
+          <div class="legend">
+            <span class="legend-item"><span class="dot sink-dot"></span> Root Sink</span>
+            <span class="legend-item"><span class="dot gateway-dot"></span> Gateway</span>
+            <span class="legend-item"><span class="dot nominal-dot"></span> Healthy</span>
+            <span class="legend-item"><span class="dot warning-dot"></span> Low Battery</span>
+            <span class="legend-item"><span class="dot dead-dot"></span> Depleted</span>
+          </div>
+        </div>
+        <div class="canvas-container">
+          <canvas id="topoCanvas" width="800" height="800"></canvas>
+        </div>
+
+        <!-- Autonomic AI Swarm Control Deck -->
+        <div class="control-deck">
+          <div class="deck-row">
+            <div class="deck-group">
+              <span class="deck-label">SWARM GOVERNANCE & SCENARIO INJECTION</span>
+              <div class="deck-buttons">
+                <button id="btn-mode" class="deck-btn mode-btn active">🤖 AUTONOMIC (GEMINI)</button>
+                <button id="btn-wildfire" class="deck-btn hazard-btn" title="Simulate 68°C thermal spike in Sector-NW">🔥 WILDFIRE (NW)</button>
+                <button id="btn-battery" class="deck-btn warning-btn" title="Simulate battery drain in Sector-SW">⚡ BATTERY DRAIN (SW)</button>
+                <button id="btn-reset" class="deck-btn reset-btn" title="Restore nominal 4-quadrant balance">🔄 RESTORE NOMINAL</button>
+              </div>
+            </div>
+            <div class="deck-group dials-group">
+              <div class="dial-control">
+                <div class="dial-header">
+                  <span class="dial-label">AGGREGATION EPOCH</span>
+                  <span class="dial-val" id="lbl-epoch-val">3.0s</span>
+                </div>
+                <input type="range" id="slider-epoch" min="1.0" max="8.0" step="0.2" value="3.0">
+              </div>
+              <div class="dial-control">
+                <div class="dial-header">
+                  <span class="dial-label">CLUSTER RF RADIUS</span>
+                  <span class="dial-val" id="lbl-radius-val">35m</span>
+                </div>
+                <input type="range" id="slider-radius" min="20" max="60" step="5" value="35">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Telemetry & Sector Health HUD -->
+      <aside class="sidebar-panel">
+        <div class="metric-card">
+          <div class="card-title">Cluster Aggregation Throughput</div>
+          <div class="large-value" id="val-throughput">0.0 <span class="unit">rec/sec</span></div>
+          <div class="sub-metric">Total Ingested: <strong id="val-total-records">0</strong> records</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="card-title">Convergecast Frames & Collisions</div>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <span class="lbl">Frames</span>
+              <span class="val" id="val-frames">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="lbl">RF Collisions</span>
+              <span class="val highlight" id="val-collisions">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="lbl">Active Pods</span>
+              <span class="val" id="val-active-pods">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="lbl">Depleted</span>
+              <span class="val text-danger" id="val-depleted-pods">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Autonomic Agent Reasoning Log -->
+        <div class="metric-card reasoning-card">
+          <div class="card-title">🤖 Autonomic Agent Decision Stream</div>
+          <div class="reasoning-stream" id="reasoning-stream">
+            <div class="reasoning-entry">
+              <span class="r-time">--:--:--</span>
+              <span class="r-action">[INITIALIZE]</span>
+              <span class="r-msg">Connecting to cluster autonomic telemetry...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="card-title">Sector Namespaces Telemetry</div>
+          <div class="sector-list" id="sector-list">
+            <!-- Populated via JavaScript -->
+          </div>
+        </div>
+
+        <div class="metric-card log-card">
+          <div class="card-title">Live Convergecast Frame Ingest Log</div>
+          <div class="log-stream" id="log-stream">
+            <div class="log-line">Waiting for cluster convergecast frames...</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: isolate-sector-traffic
+  namespace: sector-nw
+spec:
+  podSelector:
+    matchLabels:
+      app: sensor-node
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Allow incoming convergecast packets from neighbor sensor pods in same sector
+    - from:
+        - podSelector:
+            matchLabels:
+              app: sensor-node
+      ports:
+        - protocol: TCP
+          port: 8100
+  egress:
+    # Allow communication to Spatial Broker and Root Sink in wsn-core
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              role: infrastructure
+      ports:
+        - protocol: TCP
+          port: 9000
+        - protocol: TCP
+          port: 9050
+    # Allow intra-sector peer communications
+    - to:
+        - podSelector:
+            matchLabels:
+              app: sensor-node
+      ports:
+        - protocol: TCP
+          port: 8100
+    # Allow DNS resolution
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: UDP
+          port: 53

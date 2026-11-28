@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: wsn-core
+  labels:
+    role: infrastructure
+    system: lcac-twin
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sector-nw
+  labels:
+    role: sector-tile
+    sector: northwest
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sector-ne
+  labels:
+    role: sector-tile
+    sector: northeast
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sector-sw
+  labels:
+    role: sector-tile
+    sector: southwest
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sector-se
+  labels:
+    role: sector-tile
+    sector: southeast

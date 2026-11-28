@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  spatial-rf-broker:
+    build:
+      context: .
+      dockerfile: Dockerfile.broker
+    container_name: spatial-rf-broker
+    ports:
+      - "9050:9050"
+    restart: unless-stopped
+
+  root-sink:
+    build:
+      context: .
+      dockerfile: Dockerfile.sink
+    container_name: root-sink
+    ports:
+      - "9000:9000"
+    depends_on:
+      - spatial-rf-broker
+    restart: unless-stopped
+
+  sensor-nw-01:
+    build:
+      context: .
+      dockerfile: Dockerfile.sensor
+    environment:
+      - NODE_ID=sensor-nw-01
+      - NAMESPACE=sector-nw
+      - COORD_X=30.0
+      - COORD_Y=30.0
+      - RADIUS_METERS=35.0
+      - BROKER_URL=http://spatial-rf-broker:9050
+      - SINK_URL=http://root-sink:9000
+    depends_on:
+      - spatial-rf-broker
+      - root-sink
+
+  sensor-ne-01:
+    build:
+      context: .
+      dockerfile: Dockerfile.sensor
+    environment:
+      - NODE_ID=sensor-ne-01
+      - NAMESPACE=sector-ne
+      - COORD_X=70.0
+      - COORD_Y=30.0
+      - RADIUS_METERS=35.0
+      - BROKER_URL=http://spatial-rf-broker:9050
+      - SINK_URL=http://root-sink:9000
+    depends_on:
+      - spatial-rf-broker
+      - root-sink
+
+  gemini-operator:
+    build:
+      context: .
+      dockerfile: Dockerfile.sensor
+    entrypoint: ["python", "operator/gemini_operator.py"]
+    environment:
+      - SINK_URL=http://root-sink:9000
+      - BROKER_URL=http://spatial-rf-broker:9050
+      - OPERATOR_INTERVAL_SEC=15.0
+    depends_on:
+      - root-sink
+      - spatial-rf-broker

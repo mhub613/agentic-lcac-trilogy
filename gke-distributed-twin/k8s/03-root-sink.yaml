@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: root-sink
+  namespace: wsn-core
+  labels:
+    app: root-sink
+spec:
+  serviceName: "root-sink"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: root-sink
+  template:
+    metadata:
+      labels:
+        app: root-sink
+    spec:
+      containers:
+        - name: sink
+          image: us-central1-docker.pkg.dev/muhu-lcac-gke-test-01/lcac-wsn/root-sink:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 9000
+              name: ingest-and-ui
+          env:
+            - name: BROKER_URL
+              value: "http://spatial-rf-broker.wsn-core.svc.cluster.local:9050"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9000
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: root-sink
+  namespace: wsn-core
+spec:
+  type: LoadBalancer
+  selector:
+    app: root-sink
+  ports:
+    - name: http-portal
+      port: 80
+      targetPort: 9000
+    - name: convergecast-ingest
+      port: 9000
+      targetPort: 9000

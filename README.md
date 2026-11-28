@@ -17,13 +17,14 @@ This repository provides the complete open-source implementation and modernizati
 
 ---
 
-## The Three-Generation Simulation Trilogy (`Sim-A` $\to$ `Sim-B` $\to$ `Sim-C`)
+## The Four-Tier Simulation & Distributed Architecture (`Sim-A` → `Sim-B` → `Sim-C` → `GKE Twin`)
 
-| Simulation Tier | Directory | Paradigm & Architecture |
+| Tier | Directory | Paradigm & Architecture |
 | :--- | :--- | :--- |
 | **`Sim-A`: Legacy NetLogo Benchmark** | [`web-simulator/`](./web-simulator/) | **2012 Exact Replication:** 60 FPS pure JavaScript engine with all 10 original NetLogo sliders/inputs, comparing **DDS + LCAC** vs. **Static WIRES (2011)** on an idealized 4-tile UDG plane with 4 live telemetry charts. |
 | **`Sim-B`: Wildfire Digital Twin** | [`wildfire-twin/`](./wildfire-twin/) | **Real-World Hazard Scenario:** Dynamic wind-driven wildfire fronts, thermal node destruction ($>300^\circ\text{C}$), smoke plume urgency ($>48^\circ\text{C}$), and granite RF barriers with 1-tick topological self-healing. |
 | **`Sim-C`: Agentic AI-DDS Swarm** | [`agentic-simc/`](./agentic-simc/) | **Cognitive Multi-Agent Control:** 1 `GlobalSinkCoordinator` + 4 parallel `TileOrchestratorAgents` (`google-adk`) + 800 `SensorMicroAgents` dynamically tuning $(r_i, l_i, \text{min\_E}_i)$ per tile using live Gemini models. |
+| **`GKE Twin`: Cloud-Native Cyber-Physical Swarm** | [`gke-distributed-twin/`](./gke-distributed-twin/) | **Production Distributed Systems:** 20 containerized sensor pods deployed across 4 isolated namespaces (`sector-nw`, `sector-ne`, `sector-sw`, `sector-se`) on private **Google Cloud GKE Autopilot** with Cloud NAT, Spatial RF Broker, and 60 FPS Observation Cockpit under Autonomic Gemini governance. |
 
 ---
 

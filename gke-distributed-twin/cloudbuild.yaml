@@ -1,0 +1,32 @@
+steps:
+  # 1. Build Spatial RF Broker
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build',
+      '-f', 'Dockerfile.broker',
+      '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/lcac-wsn/spatial-rf-broker:latest',
+      '.'
+    ]
+
+  # 2. Build Root Sink
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build',
+      '-f', 'Dockerfile.sink',
+      '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/lcac-wsn/root-sink:latest',
+      '.'
+    ]
+
+  # 3. Build Sensor Node
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build',
+      '-f', 'Dockerfile.sensor',
+      '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/lcac-wsn/sensor-node:latest',
+      '.'
+    ]
+
+images:
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/lcac-wsn/spatial-rf-broker:latest'
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/lcac-wsn/root-sink:latest'
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/lcac-wsn/sensor-node:latest'

@@ -1,0 +1,42 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: sensorsectors.wsn.ai
+spec:
+  group: wsn.ai
+  names:
+    kind: SensorSector
+    listKind: SensorSectorList
+    plural: sensorsectors
+    singular: sensorsector
+  scope: Namespaced
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                transmissionRadiusMeters:
+                  type: number
+                minDeltaEnergyReserve:
+                  type: number
+                aggregationEpochSeconds:
+                  type: number
+                hazardAlert:
+                  type: string
+            status:
+              type: object
+              properties:
+                activeNodes:
+                  type: integer
+                depletedNodes:
+                  type: integer
+                meanTemperatureC:
+                  type: number
+                autonomicRecommendation:
+                  type: string

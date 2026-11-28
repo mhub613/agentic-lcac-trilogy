@@ -1,0 +1,6 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY spatial_broker/ /app/spatial_broker/
+ENV PYTHONUNBUFFERED=1
+EXPOSE 9050
+ENTRYPOINT ["python", "spatial_broker/server.py"]

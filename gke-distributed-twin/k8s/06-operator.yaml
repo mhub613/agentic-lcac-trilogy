@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gemini-autonomic-operator
+  namespace: wsn-core
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gemini-operator
+  template:
+    metadata:
+      labels:
+        app: gemini-operator
+    spec:
+      containers:
+        - name: operator
+          image: gcr.io/lcac-gke-project/gemini-operator:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: SINK_URL
+              value: "http://root-sink.wsn-core.svc.cluster.local:9000"
+            - name: BROKER_URL
+              value: "http://spatial-rf-broker.wsn-core.svc.cluster.local:9050"
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gemini-credentials
+                  key: api-key
+                  optional: true
+            - name: OPERATOR_INTERVAL_SEC
+              value: "20.0"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi

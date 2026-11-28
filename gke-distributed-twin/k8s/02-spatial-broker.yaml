@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spatial-rf-broker
+  namespace: wsn-core
+  labels:
+    app: spatial-rf-broker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spatial-rf-broker
+  template:
+    metadata:
+      labels:
+        app: spatial-rf-broker
+    spec:
+      containers:
+        - name: broker
+          image: us-central1-docker.pkg.dev/muhu-lcac-gke-test-01/lcac-wsn/spatial-rf-broker:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9050
+              name: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 9050
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: spatial-rf-broker
+  namespace: wsn-core
+spec:
+  type: ClusterIP
+  selector:
+    app: spatial-rf-broker
+  ports:
+    - name: http
+      port: 9050
+      targetPort: 9050
