@@ -32,7 +32,8 @@ This repository provides the complete open-source implementation and modernizati
 
 The complete mathematical formulations, proofs, and empirical benchmark tables are published directly in this repository:
 
-👉 **[Read the Full Retrospective Research Paper (`PAPER_2026_RETROSPECTIVE.md`)](./PAPER_2026_RETROSPECTIVE.md)**
+👉 **[Read the Full Retrospective Research Paper (`PAPER_2026_RETROSPECTIVE.md`)](./PAPER_2026_RETROSPECTIVE.md)**  
+👉 **[Read Part 2: GKE Cyber-Physical Twin Publication (`docs/medium-gke-twin-followup.md`)](./docs/medium-gke-twin-followup.md)**
 
 **Paper Highlights:**
 - **Smart Cross-Tile Routing (`DDS-XR`):** Formal definition, Proposition 1 complexity preservation ($O(N^2)$ election, $O(N)$ convergecast), and elimination of 100% of border orphan nodes.
