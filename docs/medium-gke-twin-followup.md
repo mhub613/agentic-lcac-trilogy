@@ -30,7 +30,7 @@ What happens when you turn a 14-year-old wireless sensor network thesis into con
 
 In my previous post—*[From NetLogo in 2012 to an AI Agent Swarm in 2026: What 14 Years Taught Me About Wireless Sensors, Battery Burnout, and LLM Token Economics](https://medium.com/@your-handle/from-netlogo-in-2012-to-an-ai-agent-swarm-in-2026)*—I walked through what happened when I dusted off my 14-year-old Master's thesis from Carleton University, converted its mathematical convergecast algorithms into modern physics engines, and paired them with Google AntiGravity and Gemini models.
 
-At the end of that article, I genuinely thought I had closed the book. I had answered the open questions from my 2012 *Future Work* section, extracted my architectural lessons on why LLMs shouldn't be used where edge math belongs, and went back to tinkering with ESP32 microcontrollers on my workbench.
+At the end of that article, I genuinely thought I had closed the book. I had answered the open questions from my 2012 *Future Work* section, drafted the ESP32 firmware blueprint, and extracted my architectural lessons on why LLMs shouldn't be used where edge math belongs.
 
 Case closed. Loop completed. Back to real life.
 
@@ -82,40 +82,8 @@ In 2012, running 800 simulated sensor motes on a quad-core desktop required ever
 
 To turn the 2012 LCAC algorithm into a true cloud-native architecture, I broke the system into three distinct decoupled tiers deployed across private GKE Autopilot infrastructure:
 
-```
-+-----------------------------------------------------------------------------------+
-|                            GKE AUTOPILOT CLUSTER                                  |
-|                                                                                   |
-|  [Namespace: sector-nw]      [Namespace: sector-ne]                               |
-|   +-------------------+       +-------------------+                               |
-|   | 5x Sensor Pods    |       | 5x Sensor Pods    |                               |
-|   | (Temp, Battery)   |       | (Temp, Battery)   |                               |
-|   +---------+---------+       +---------+---------+                               |
-|             |                           |                                         |
-|             +------------+ +------------+                                         |
-|                          | |                                                      |
-|                          v v                                                      |
-|                 [Namespace: wsn-core]                                             |
-|             +----------------------------+                                        |
-|             |  Spatial RF Broker         |                                        |
-|             |  - 2D Coordinate Matrix    |                                        |
-|             |  - Path Loss & SINR Noise  |                                        |
-|             |  - Carrier Sense Mutex     |                                        |
-|             +--------------+-------------+                                        |
-|                            |                                                      |
-|                            v                                                      |
-|             +----------------------------+       +------------------------------+ |
-|             |  Root Base Station (Sink)  |<======| Autonomic Gemini Operator    | |
-|             |  - Convergecast Ingest     |       | - 60 FPS Particle HUD        | |
-|             |  - Multi-hop Aggregation   |       | - Hazard Stress Dials        | |
-|             |  - Real-time Telemetry API |       | - Live Agent Reasoning Stream| |
-|             +--------------+-------------+       +------------------------------+ |
-|                            |                                                      |
-+----------------------------+------------------------------------------------------+
-                             |
-                             v Exposed via Cloud LoadBalancer
-              [ Public External Endpoint: http://{IP-address} ]
-```
+[DRAG & DROP IMAGE: docs/images/image_1796152269742586.png]  
+*Caption: Cloud-Native Architecture of the GKE Autopilot Cyber-Physical Twin: Four isolated sector namespaces stream telemetry through the Spatial RF Broker to the Root Base Station, governed in real time by the Autonomic Gemini Operator and exposed via a Cloud LoadBalancer.*
 
 #### 1. Quadrant Namespaces & Sensor Pods
 The sensor field is partitioned into four quadrant namespaces: `sector-nw`, `sector-ne`, `sector-sw`, and `sector-se`. Each namespace runs a deployment of sensor pods representing physical motes.
@@ -221,6 +189,6 @@ Whether you are working on edge IoT, wireless sensor networks, or multi-agent au
 
 As for me? This time, the loop really does feel complete. From whiteboard mathematical proofs in Ottawa in 2012, to NetLogo grid worlds, to wildfire physics and multi-agent AI swarms, and finally to real containerized pods running across Google Cloud GKE Autopilot.
 
-*(Or at least, until I get the irresistible urge to mount these ESP32 microcontrollers onto actual hexacopter drones).*
+*(Or at least, until I finally flash that ESP32 firmware onto real hardware—or get the irresistible urge to mount them onto actual hexacopter drones).*
 
 Until then, happy building.
